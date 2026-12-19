@@ -4,7 +4,6 @@
 
 #include <cmath>
 #include <float.h>
-#include <vector>
 #include <algorithm>
 
 namespace Qwt3D
@@ -12,10 +11,10 @@ namespace Qwt3D
 
 inline bool isPracticallyZero(double a, double b = 0.)
 {
-  if (0. == b)
-        return (std::abs (a) <=  DBL_MIN);
+    if (0. == b)
+        return (std::abs(a) <= DBL_MIN);
 
-    return (std::abs (a - b) <= std::min(std::abs(a), std::abs(b))*DBL_EPSILON);
+    return (std::abs(a - b) <= std::min(std::abs(a), std::abs(b))*DBL_EPSILON);
 }
 
 } //ns
