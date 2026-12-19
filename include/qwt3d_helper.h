@@ -9,7 +9,7 @@
 namespace Qwt3D
 {
 
-inline bool isPracticallyZero(double a, double b = 0.)
+inline constexpr bool isPracticallyZero(double a, double b = 0.)
 {
     if (0. == b)
         return (std::abs(a) <= DBL_MIN);
