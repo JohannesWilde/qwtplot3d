@@ -3,6 +3,7 @@
 
 using namespace Qwt3D;
 
+#include <cmath>
 #include <QPainter>
 
 Label::Label()
@@ -116,13 +117,13 @@ QImage Label::createImage(double angle)
   int w = 0, h = 0;
   if ((angle >= 0 && angle <= 90) || (angle >= 180 && angle <= 270))
   {
-      w = qRound(fabs(textWidth*cos(rad) + textHeight*sin(rad)));
-      h = qRound(fabs(textWidth*sin(rad) + textHeight*cos(rad)));
+      w = qRound(std::abs(textWidth*cos(rad) + textHeight*sin(rad)));
+      h = qRound(std::abs(textWidth*sin(rad) + textHeight*cos(rad)));
   }
   else
   {
-      w = qRound(fabs(textWidth*sin(rad) + textHeight*cos(rad)));
-      h = qRound(fabs(textWidth*cos(rad) + textHeight*sin(rad)));
+      w = qRound(std::abs(textWidth*sin(rad) + textHeight*cos(rad)));
+      h = qRound(std::abs(textWidth*cos(rad) + textHeight*sin(rad)));
   }
 
   width_ = w;
