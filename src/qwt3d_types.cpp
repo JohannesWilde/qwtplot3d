@@ -4,6 +4,7 @@
 
 #include <stdlib.h> // qsort
 #include <algorithm>
+#include <cmath>
 #include <float.h>
 #include "qwt3d_data.h"
 
@@ -67,7 +68,7 @@ size_t _ch2d(coordinate_type **P, size_t const n)  {
 
 QColor Qwt3D::GL2Qt(GLdouble r, GLdouble g, GLdouble b)
 {
-    return QColor(round(r * 255), round(g * 255), round(b * 255));
+    return QColor(std::round(r * 255.), std::round(g * 255.), std::round(b * 255.));
 }
 
 RGBA Qwt3D::Qt2GL(QColor col)

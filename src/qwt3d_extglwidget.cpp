@@ -3,6 +3,7 @@
 #pragma warning ( disable : 4786 )
 #endif
 
+#include <cmath>
 #include <float.h>
 #include "qwt3d_extglwidget.h"
 
@@ -118,11 +119,11 @@ void ExtGLWidget::setRotationMouse(MouseState bstate, double accel, QPoint diff)
     double new_zrot = zRotation();
 
     if ( bstate == xrot_mstate_ )
-        new_xrot = round(xRotation() + relyz) % 360;
+        new_xrot = std::fmod(std::round(xRotation() + relyz), 360.);
     if ( bstate == yrot_mstate_ )
-        new_yrot = round(yRotation() + relx) % 360;
+        new_yrot = std::fmod(std::round(yRotation() + relx), 360.);
     if ( bstate == zrot_mstate_ )
-        new_zrot = round(zRotation() + relx) % 360;
+        new_zrot = std::fmod(std::round(zRotation() + relx), 360.);
 
     setRotation(new_xrot, new_yrot, new_zrot);
 }
@@ -271,17 +272,17 @@ void ExtGLWidget::setRotationKeyboard(KeyboardState kseq, double speed)
     double new_zrot = zRotation();
 
     if ( kseq == xrot_kstate_[0] )
-        new_xrot = round(xRotation() + relyz) % 360;
+        new_xrot = std::fmod(std::round(xRotation() + relyz), 360.);
     if ( kseq == xrot_kstate_[1] )
-        new_xrot = round(xRotation() - relyz) % 360;
+        new_xrot = std::fmod(std::round(xRotation() - relyz), 360.);
     if ( kseq == yrot_kstate_[0] )
-        new_yrot = round(yRotation() + relx) % 360;
+        new_yrot = std::fmod(std::round(yRotation() + relx), 360.);
     if ( kseq == yrot_kstate_[1] )
-        new_yrot = round(yRotation() - relx) % 360;
+        new_yrot = std::fmod(std::round(yRotation() - relx), 360.);
     if ( kseq == zrot_kstate_[0] )
-        new_zrot = round(zRotation() + relx) % 360;
+        new_zrot = std::fmod(std::round(zRotation() + relx), 360.);
     if ( kseq == zrot_kstate_[1] )
-        new_zrot = round(zRotation() - relx) % 360;
+        new_zrot = std::fmod(std::round(zRotation() - relx), 360.);
 
     setRotation(new_xrot, new_yrot, new_zrot);
 }
