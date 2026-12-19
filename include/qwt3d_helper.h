@@ -7,14 +7,6 @@
 #include <vector>
 #include <algorithm>
 
-namespace
-{
-	inline double Min_(double a, double b)
-	{
-		return (a<b) ? a : b;
-	}
-}
-
 namespace Qwt3D
 {
 
@@ -23,7 +15,7 @@ inline bool isPracticallyZero(double a, double b = 0.)
   if (0. == b)
         return (std::abs (a) <=  DBL_MIN);
 
-    return (std::abs (a - b) <= Min_(std::abs(a), std::abs(b))*DBL_EPSILON);
+    return (std::abs (a - b) <= std::min(std::abs(a), std::abs(b))*DBL_EPSILON);
 }
 
 } //ns
